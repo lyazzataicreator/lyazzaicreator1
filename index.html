@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LYAZZ.AI — Premium AI Content Studio</title>
+<meta name="description" content="Премиальное AI-видеопроизводство под ключ. Контент, который продаёт." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --bg-soft: #f3f1ec;
+    --bg-cream: #f7f4ed;
+    --ink: #0e0e0e;
+    --ink-soft: #2a2a2a;
+    --muted: #6b6b6b;
+    --line: #d9d4c7;
+    --gold: #b08a4a;
+    --gold-soft: #c9a875;
+    --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(176,138,74,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(176,138,74,0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* WATERMARK */
+  .watermark {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    padding: 10px 16px;
+    border-radius: 50px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+  }
+
+  .watermark:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+
+  .watermark::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 3px rgba(176,138,74,0.2);
+  }
+
+  /* NAV */
+  nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .logo em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .nav-meta {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 22px;
+    border: 1px solid var(--ink);
+    border-radius: 50px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background: transparent;
+  }
+
+  .nav-cta:hover {
+    background: var(--ink);
+    color: var(--bg);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+
+  .nav-cta-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #25D366;
+    box-shadow: 0 0 0 3px rgba(37,211,102,0.2);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(37,211,102,0.2); }
+    50% { box-shadow: 0 0 0 6px rgba(37,211,102,0.1); }
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 80px;
+    align-items: center;
+    padding: 140px 0 80px;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(56px, 7vw, 104px);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 48px;
+    line-height: 1.65;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero-meta span:not(:last-child)::after {
+    content: '·';
+    margin-left: 32px;
+    color: var(--gold);
+  }
+
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 40px 100px -30px rgba(0,0,0,0.3);
+  }
+
+  .hero-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255,255,255,0.2);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 120px 0;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 48px;
+    padding-left: 32px;
+    position: relative;
+  }
+
+  .section-label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-label .num { color: var(--gold); }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-bottom: 24px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  /* OFFER */
+  .offer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .offer-text p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-top: 24px;
+    max-width: 460px;
+  }
+
+  .mission {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+
+  .mission-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .mission-text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink);
+    max-width: 420px;
+    line-height: 1.4;
+  }
+
+  .offer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .offer-card {
+    aspect-ratio: 9/16;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 60px -25px rgba(0,0,0,0.25);
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .offer-card:nth-child(2) { transform: translateY(36px); }
+  .offer-card:hover { transform: translateY(-8px); }
+  .offer-card:nth-child(2):hover { transform: translateY(28px); }
+
+  .offer-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .offer-card:hover img { transform: scale(1.04); }
+
+  .play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    backdrop-filter: blur(4px);
+  }
+
+  .play-btn::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-left: 13px solid var(--ink);
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+    margin-left: 4px;
+  }
+
+  /* PROCESS */
+  .process {
+    background: var(--bg-soft);
+    margin: 0 -48px;
+    padding: 120px 48px;
+  }
+
+  .process .container { padding: 0; }
+
+  .process-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+
+  .process-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .process-item {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+  }
+
+  .process-item-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .process-item-text {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .gen-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 72px;
+  }
+
+  .gen-card {
+    position: relative;
+    aspect-ratio: 9/14;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 30px 70px -25px rgba(0,0,0,0.35);
+  }
+
+  .gen-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .gen-card:hover img { transform: scale(1.05); }
+
+  .gen-card-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.5);
+    z-index: 2;
+  }
+
+  .gen-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.5));
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* WHY */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .why-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .why-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .why-item:first-child { border-top: 1px solid var(--line); }
+
+  .why-num {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold);
+    font-size: 18px;
+  }
+
+  .why-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .why-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .why-visuals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .why-visuals img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 25px 60px -20px rgba(0,0,0,0.3);
+  }
+
+  .why-visuals img:nth-child(2) { transform: translateY(48px); }
+
+  /* PRICING */
+  .pricing {
+    background: var(--ink);
+    color: var(--bg);
+    margin: 0 -48px;
+    padding: 120px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(176,138,74,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .pricing .container { padding: 0; position: relative; z-index: 1; }
+
+  .pricing .section-label { color: rgba(255,255,255,0.5); }
+  .pricing .section-label::before { background: var(--gold-soft); }
+  .pricing .section-label .num { color: var(--gold-soft); }
+
+  .pricing-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    margin-top: 64px;
+    align-items: center;
+  }
+
+  .pricing-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .price-card {
+    border: 1px solid rgba(176,138,74,0.4);
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    transition: all 0.4s ease;
+  }
+
+  .price-card:hover {
+    border-color: var(--gold);
+    background: rgba(176,138,74,0.05);
+    transform: translateX(8px);
+  }
+
+  .price-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 14px;
+  }
+
+  .price-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    max-width: 280px;
+  }
+
+  .price-amount {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 1;
+    text-align: right;
+  }
+
+  .price-unit {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    text-align: right;
+    margin-top: 8px;
+  }
+
+  .price-note {
+    margin-top: 24px;
+    font-style: italic;
+    font-family: var(--serif);
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .price-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 32px;
+    padding: 18px 36px;
+    background: transparent;
+    color: var(--bg);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    border-radius: 60px;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    font-weight: 400;
+  }
+
+  .price-cta:hover {
+    background: var(--gold);
+    color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(176,138,74,0.3);
+  }
+
+  .price-cta .arrow {
+    width: 16px;
+    height: 1px;
+    background: currentColor;
+    position: relative;
+    transition: width 0.3s;
+  }
+
+  .price-cta .arrow::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .price-cta:hover .arrow { width: 26px; }
+
+  .pricing-visual {
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.6);
+  }
+
+  .pricing-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* CTA */
+  .cta {
+    padding: 140px 0;
+    text-align: center;
+  }
+
+  .cta h2 {
+    font-family: var(--serif);
+    font-size: clamp(48px, 6vw, 88px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-bottom: 16px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .cta-sub {
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 56px;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 48px;
+    background: var(--ink);
+    color: var(--bg);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    border-radius: 60px;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    font-weight: 400;
+  }
+
+  .cta-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .cta-button > * { position: relative; z-index: 1; }
+
+  .cta-button:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(176,138,74,0.4);
+  }
+
+  .cta-button:hover::before { transform: translateY(0); }
+
+  .cta-button .arrow {
+    width: 18px;
+    height: 1px;
+    background: currentColor;
+    position: relative;
+    transition: width 0.3s;
+  }
+
+  .cta-button .arrow::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .cta-button:hover .arrow { width: 28px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  footer a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  footer a:hover { color: var(--gold); }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+  }
+
+  .footer-links a {
+    position: relative;
+  }
+
+  .footer-links a:not(:last-child)::after {
+    content: '·';
+    position: absolute;
+    right: -20px;
+    color: var(--gold);
+  }
+
+  /* Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 980px) {
+    .container { padding: 0 24px; }
+    nav { padding: 24px; }
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      padding: 110px 0 60px;
+    }
+    .hero-visual { max-width: 420px; margin: 0 auto; width: 100%; }
+    section { padding: 80px 0; }
+    .offer, .process-header, .why-grid, .pricing-layout {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .gen-grid { grid-template-columns: 1fr; gap: 20px; }
+    .price-card {
+      grid-template-columns: 1fr;
+      padding: 28px;
+    }
+    .price-amount, .price-unit { text-align: left; }
+    .process { margin: 0 -24px; padding: 80px 24px; }
+    .pricing { margin: 0 -24px; padding: 80px 24px; }
+    .why-visuals img:nth-child(2) { transform: none; }
+    .offer-card:nth-child(2) { transform: none; }
+    footer {
+      flex-direction: column;
+      gap: 16px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .hero-meta { flex-wrap: wrap; gap: 16px; }
+    .hero-meta span:not(:last-child)::after { margin-left: 16px; }
+    .watermark {
+      bottom: 16px;
+      right: 16px;
+      padding: 8px 12px;
+      font-size: 10px;
+    }
+    .nav-cta {
+      padding: 9px 16px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+    }
+    .footer-links {
+      gap: 24px;
+    }
+    .footer-links a:not(:last-child)::after {
+      right: -16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a href="https://www.instagram.com/lyazz.ai_creator?igsh=MWZsMDM5b2h0bDF6OA%3D%3D" target="_blank" rel="noopener" class="watermark">
+  @LYAZZ.AI_CREATOR
+</a>
+
+<nav>
+  <div class="logo">LYAZZ<em>.AI</em></div>
+  <a href="https://wa.clck.bar/77780010498?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D0%BF%D0%BE%20%D0%BF%D0%BE%D0%B2%D0%BE%D0%B4%D1%83%20AI-%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2..." target="_blank" rel="noopener" class="nav-cta">
+    <span class="nav-cta-dot"></span>
+    Связаться
+  </a>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text reveal">
+      <div class="hero-tag">Premium AI Content Studio</div>
+      <h1>Контент,<br><em>который</em><br>продаёт.</h1>
+      <p class="hero-sub">Премиальное AI-видеопроизводство под ключ для брендов, которые хотят выглядеть дороже своих конкурентов.</p>
+      <div class="hero-meta">
+        <span>AI Video</span>
+        <span>Strategy</span>
+        <span>Branding</span>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <img src="images/hero.png" alt="Premium portrait" />
+    </div>
+  </section>
+
+</div>
+
+<!-- OFFER -->
+<div class="container">
+  <section>
+    <div class="section-label reveal"><span class="num">01</span> &nbsp;—&nbsp; Предложение</div>
+    <div class="offer">
+      <div class="offer-text reveal">
+        <h2 class="section-title">Премиальный<br>месячный <em>контент</em><br>под ключ.</h2>
+        <p>Создаю реалистичные AI-видеоролики премиального уровня — эмоциональные визуальные истории, которые продают ваш продукт. Полный цикл: визуалы, смыслы, видео и стратегия. Адаптация под Reels, TikTok и Shorts.</p>
+        <div class="mission">
+          <div class="mission-label">Миссия</div>
+          <div class="mission-text">создать стратегию, которая конвертируется в прибыль.</div>
+        </div>
+      </div>
+      <div class="offer-grid reveal">
+        <div class="offer-card">
+          <img src="images/offer-1.jpg" alt="Premium content frame" />
+          <div class="play-btn"></div>
+        </div>
+        <div class="offer-card">
+          <img src="images/offer-2.jpg" alt="Premium content frame" />
+          <div class="play-btn"></div>
+        </div>
+        <div class="offer-card">
+          <img src="images/offer-3.jpg" alt="Premium content frame" />
+          <div class="play-btn"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="container">
+    <div class="section-label reveal"><span class="num">02</span> &nbsp;—&nbsp; Подход к роликам</div>
+    <div class="process-header">
+      <h2 class="section-title reveal">Каждый ролик —<br><em>самостоятельная</em><br>мини-история.</h2>
+      <div class="process-list reveal">
+        <div class="process-item">
+          <div class="process-item-label">Концепция</div>
+          <div class="process-item-text">Сценарная основа, выстроенная под продукт и аудиторию.</div>
+        </div>
+        <div class="process-item">
+          <div class="process-item-label">Постановка</div>
+          <div class="process-item-text">Премиальный визуал, кинематографичный кадр и свет.</div>
+        </div>
+        <div class="process-item">
+          <div class="process-item-label">Монтаж</div>
+          <div class="process-item-text">Сборка под фирменный стиль с цветокоррекцией и звуком.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gen-grid reveal">
+      <div class="gen-card">
+        <img src="images/library.png" alt="Editorial generation" />
+        <div class="gen-card-label">Editorial</div>
+      </div>
+      <div class="gen-card">
+        <img src="images/desert-tech.png" alt="Cinematic generation" />
+        <div class="gen-card-label">Cinematic</div>
+      </div>
+      <div class="gen-card">
+        <img src="images/mushrooms.png" alt="Surreal generation" />
+        <div class="gen-card-label">Surreal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<div class="container">
+  <section>
+    <div class="section-label reveal"><span class="num">03</span> &nbsp;—&nbsp; Почему выбирают меня</div>
+    <h2 class="section-title reveal" style="margin-bottom: 64px;">Что отличает <em>мою работу</em>.</h2>
+    <div class="why-grid">
+      <div class="why-list reveal">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div>
+            <div class="why-title">Премиальный визуальный уровень</div>
+            <div class="why-desc">Кинематографичная эстетика — «дорогой бренд» с первого кадра.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div>
+            <div class="why-title">Контент, вызывающий спрос</div>
+            <div class="why-desc">Каждый ролик строится вокруг психологического триггера — не вокруг «красиво».</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div>
+            <div class="why-title">Быстрое производство без потерь</div>
+            <div class="why-desc">Сжатые сроки. Премиальный результат. Без компромиссов.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div>
+            <div class="why-title">Глубокая стратегическая упаковка</div>
+            <div class="why-desc">Бренд собирается в единую систему — от визуала до сценария.</div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visuals reveal">
+        <img src="images/geometric.png" alt="Editorial frame" />
+        <img src="images/wings.png" alt="Editorial frame" />
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="container">
+    <div class="section-label reveal"><span class="num">04</span> &nbsp;—&nbsp; Инвестиция</div>
+    <h2 class="section-title reveal">Ценовая <em>политика</em>.</h2>
+    <div class="pricing-layout">
+      <div>
+        <div class="pricing-cards">
+          <div class="price-card reveal">
+            <div>
+              <div class="price-label">Тестовый ролик</div>
+              <div class="price-desc">До 30–40 секунд. Концепция, постановка, монтаж, брендинг.</div>
+            </div>
+            <div>
+              <div class="price-amount">45 000</div>
+              <div class="price-unit">тг</div>
+            </div>
+          </div>
+          <div class="price-card reveal">
+            <div>
+              <div class="price-label">Пакеты</div>
+              <div class="price-desc">Пакеты на 10 и 15 роликов. Обсуждается индивидуально под задачи бренда.</div>
+            </div>
+            <div>
+              <div class="price-amount">10 / 15</div>
+              <div class="price-unit">роликов</div>
+            </div>
+          </div>
+        </div>
+        <div class="price-note reveal">Расчёт по запросу — индивидуально под объём и формат.</div>
+        <a href="https://wa.clck.bar/77780010498?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D0%BF%D0%BE%20%D0%BF%D0%BE%D0%B2%D0%BE%D0%B4%D1%83%20AI-%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2..." target="_blank" rel="noopener" class="price-cta reveal">
+          <span>Хочу связаться</span>
+          <span class="arrow"></span>
+        </a>
+      </div>
+      <div class="pricing-visual reveal">
+        <img src="images/scales.png" alt="Premium AI frame" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="container">
+  <section class="cta">
+    <h2 class="reveal">Готова собрать ваш бренд<br>в систему, <em>которая продаёт</em>.</h2>
+    <p class="cta-sub reveal">AI Video · Strategy · Branding</p>
+    <a href="https://wa.clck.bar/77780010498?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D0%BF%D0%BE%20%D0%BF%D0%BE%D0%B2%D0%BE%D0%B4%D1%83%20AI-%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2..." target="_blank" rel="noopener" class="cta-button reveal">
+      <span>Связаться в WhatsApp</span>
+      <span class="arrow"></span>
+    </a>
+  </section>
+</div>
+
+<footer>
+  <div>© 2026 LYAZZ.AI Studio</div>
+  <div class="footer-links">
+    <a href="https://wa.clck.bar/77780010498?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D0%BF%D0%BE%20%D0%BF%D0%BE%D0%B2%D0%BE%D0%B4%D1%83%20AI-%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2..." target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.instagram.com/lyazz.ai_creator?igsh=MWZsMDM5b2h0bDF6OA%3D%3D" target="_blank" rel="noopener">@lyazz.ai_creator</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
